@@ -35,12 +35,13 @@ const auth = (...roles: Role[]) => {
       throw new AppError(401, "Unauthorized: invalid token payload");
     }
 
-    
+
 
     if (roles.length && !roles.includes(decoded.role)) {
       throw new AppError(403, "Forbidden: you do not have permission to perform this action");
     }
 
+    
     req.user = { id: decoded.id, role: decoded.role };
     next();
   };

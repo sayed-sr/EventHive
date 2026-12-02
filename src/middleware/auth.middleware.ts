@@ -26,6 +26,7 @@ const auth = (...roles: Role[]) => {
       throw new AppError(401, "Unauthorized: invalid or expired token");
     }
 
+    
     if (
       typeof decoded === "string" ||
       typeof decoded.id !== "number" ||

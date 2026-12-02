@@ -11,6 +11,7 @@ if (!process.env.VERCEL) {
         console.log(`The Express server is running on the port ${env.port}`);
       });
     })
+    
     .catch((error) => {
       console.error("Failed to initialize the database:", error);
       process.exit(1);

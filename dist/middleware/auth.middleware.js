@@ -2,15 +2,12 @@ import jwt from "jsonwebtoken";
 import { env } from "../config/env";
 import { ROLES } from "../types";
 import { AppError } from "../utils/AppError";
-// auth()            -> any authenticated user
-// auth("organizer") -> organizer only
 const auth = (...roles) => {
     return (req, _res, next) => {
         const header = req.headers.authorization;
         if (!header) {
             throw new AppError(401, "Unauthorized: token is missing");
         }
-        // Accepts both "Bearer <token>" and "<token>"
         const token = header.replace(/^Bearer\s+/i, "").trim();
         if (!token) {
             throw new AppError(401, "Unauthorized: token is missing");

@@ -17,7 +17,6 @@ app.get("/", (_req, res) => {
         data: null,
     });
 });
-// Make sure tables exist before any API request (works on serverless cold starts too)
 app.use(async (_req, _res, next) => {
     try {
         await initDB();
@@ -33,6 +32,5 @@ app.use("/api/v1/bookings", bookingRoute);
 app.use((req, _res, next) => {
     next(new AppError(404, `Route ${req.method} ${req.originalUrl} not found`));
 });
-// Centralized error handler (must be last)
 app.use(errorHandler);
 export default app;

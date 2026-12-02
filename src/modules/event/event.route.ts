@@ -10,28 +10,34 @@ const router = Router();
 
 // /api/v1/events
 router.get("/", eventController.getAllEvents);
+
 router.get("/:id", validate(idParamSchema, "params"), eventController.getSingleEvent);
 
 router.post(
   "/",
   auth(USER_ROLE.organizer),
-  validate(createEventSchema),
+  
+validate(createEventSchema),
   eventController.createEvent,
 );
 
 router.patch(
   "/:id",
+
   auth(USER_ROLE.organizer),
-  validate(idParamSchema, "params"),
-  validate(updateEventSchema),
+validate(idParamSchema, "params"),
+
+ validate(updateEventSchema),
   eventController.updateEvent,
 );
 
 router.delete(
   "/:id",
-  auth(USER_ROLE.organizer),
-  validate(idParamSchema, "params"),
-  eventController.deleteEvent,
+auth(USER_ROLE.organizer),
+
+validate(idParamSchema, "params"),
+
+eventController.deleteEvent,
 );
 
 export const eventRoute = router;

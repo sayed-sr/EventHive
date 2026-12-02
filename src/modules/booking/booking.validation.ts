@@ -6,9 +6,13 @@ export const createBookingSchema = z.object({
     .number()
     .int("Must be an integer")
     .min(1, "Must be at least 1")
+
     .max(MAX_INT, "Value is too large"),
+
+
   tickets_booked: z
     .number()
+    
     .int("Must be an integer")
     .min(1, "Must be at least 1")
     .max(MAX_INT, "Value is too large"),

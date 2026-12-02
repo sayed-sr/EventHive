@@ -7,13 +7,17 @@ import { createBookingSchema } from "./booking.validation";
 
 const router = Router();
 
-// /api/v1/bookings  (any authenticated user)
+// /api/v1/bookings  
 router.post("/", auth(), validate(createBookingSchema), bookingController.createBooking);
+
 router.get("/", auth(), bookingController.getUserBookings);
+
 router.patch(
   "/:id/cancel",
   auth(),
+
   validate(idParamSchema, "params"),
+  
   bookingController.cancelBooking,
 );
 

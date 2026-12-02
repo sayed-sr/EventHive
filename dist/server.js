@@ -1,7 +1,6 @@
 import app from "./app";
 import { initDB } from "./config/db";
 import { env } from "./config/env";
-// Locally: start the HTTP server. On Vercel: the exported app is used as the handler.
 if (!process.env.VERCEL) {
     initDB()
         .then(() => {

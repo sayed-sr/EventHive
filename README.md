@@ -7,8 +7,8 @@ A scalable, modular backend platform for managing community events, ticket reser
 | Item | Link |
 |---|---|
 | **Live Deployment** | https://eventhive-eight-psi.vercel.app |
-| **GitHub Repository** | https://github.com/yourusername/eventhive-api *(replace with your repo link)* |
-| **Interview Video** | https://youtu.be/... *(replace with your video link)* |
+| **GitHub Repository** | https://github.com/sayed-sr/EventHive|
+| **Interview Video** | https://drive.google.com/drive/folders/1JHOwEpc44uJ-xI0958kdI7u2kkygDbLu?usp=sharing |
 
 Base URL for all endpoints: `https://eventhive-eight-psi.vercel.app/api/v1`
 

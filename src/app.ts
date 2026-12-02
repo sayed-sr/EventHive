@@ -41,7 +41,7 @@ app.use("/api/v1/auth", authRoute);
 app.use("/api/v1/events", eventRoute);
 app.use("/api/v1/bookings", bookingRoute);
 
-// 404 for unknown routes
+
 app.use((req: Request, _res: Response, next: NextFunction) => {
   next(new AppError(404, `Route ${req.method} ${req.originalUrl} not found`));
 });
